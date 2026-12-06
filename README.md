@@ -86,7 +86,7 @@ flowchart TB
 ## Project Structure
 
 ```text
-noble-browser/
+noble/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
 │   │   ├── bug_report.yml
@@ -132,8 +132,8 @@ noble-browser/
 
 ### Build Debug APK
 ```bash
-git clone https://github.com/<your-org>/noble-browser.git
-cd noble-browser
+git clone https://github.com/harvatechs/Noble.git
+cd Noble
 gradle assembleDebug
 ```
 The compiled APK is generated at:

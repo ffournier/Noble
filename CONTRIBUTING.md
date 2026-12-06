@@ -25,8 +25,8 @@ Because the **Ladybird** rendering engine is currently in **alpha**, you may enc
 
 ### Building Locally
 ```bash
-git clone https://github.com/<your-org>/noble-browser.git
-cd noble-browser
+git clone https://github.com/harvatechs/Noble.git
+cd Noble
 gradle assembleDebug
 ```
 
