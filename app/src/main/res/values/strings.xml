@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Noble</string>
+    <string name="app_full_name">Noble Browser</string>
+    <string name="app_subtitle">A fresh engine for a quieter web.</string>
+</resources>

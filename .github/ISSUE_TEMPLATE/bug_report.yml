@@ -1,0 +1,43 @@
+name: Bug Report
+description: Report a bug, crash, or rendering issue in Noble Browser
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Noble Browser! Since Ladybird is in alpha, your bug reports directly help us stabilize the engine and mobile experience.
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Noble Browser
+        2. Navigate to '...'
+        3. Swipe / tap '...'
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device & Android Version
+      placeholder: "e.g., Pixel 8, Android 15"
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme Mode
+      options:
+        - Obsidian Dark
+        - Zen Light
+        - System Default
+    validations:
+      required: false

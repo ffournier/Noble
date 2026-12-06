@@ -1,0 +1,30 @@
+# Gradle & Kotlin
+.gradle/
+.kotlin/
+build/
+app/build/
+app/.cxx/
+**/build/
+
+# Local environment
+local.properties
+*.iml
+.idea/
+.DS_Store
+Thumbs.db
+
+# Android Studio / IntelliJ
+captures/
+.navigation/
+output.json
+
+# Signing & Secrets
+*.jks
+*.keystore
+signing.properties
+
+# Native CMake / NDK
+.externalNativeBuild/
+*.so
+*.o
+*.a

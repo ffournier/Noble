@@ -1,0 +1,23 @@
+name: Feature Request
+description: Suggest a new feature, gesture, or UI/engine enhancement for Noble Browser
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Feature suggestions are warmly welcomed! Tell us how we can make Noble Browser cleaner, faster, or more private.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: What feature would you like to see?
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Why is this useful?
+      description: Describe the use case or problem this solves.
+    validations:
+      required: false
