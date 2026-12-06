@@ -4,10 +4,10 @@ Categories:
 License: MPL-2.0
 AuthorName: Harsha Vardhan
 AuthorEmail: harvatechs@gmail.com
-WebSite: https://github.com/harvatechs/Nobel
-SourceCode: https://github.com/harvatechs/Nobel
-IssueTracker: https://github.com/harvatechs/Nobel/issues
-Changelog: https://github.com/harvatechs/Nobel/blob/main/CHANGELOG.md
+WebSite: https://github.com/harvatechs/Noble
+SourceCode: https://github.com/harvatechs/Noble
+IssueTracker: https://github.com/harvatechs/Noble/issues
+Changelog: https://github.com/harvatechs/Noble/blob/main/CHANGELOG.md
 
 AutoName: Noble Browser
 Summary: A fresh engine for a quieter web. DeGoogled browser with Ladybird JNI.
@@ -24,7 +24,7 @@ Description: |-
   * Obsidian Dark and Zen Light themes
 
 RepoType: git
-Repo: https://github.com/harvatechs/Nobel.git
+Repo: https://github.com/harvatechs/Noble.git
 
 Builds:
   - versionName: 1.0.0-alpha
