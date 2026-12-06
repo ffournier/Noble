@@ -1,0 +1,1 @@
+A fresh engine for a quieter web. DeGoogled Android browser with Ladybird JNI.

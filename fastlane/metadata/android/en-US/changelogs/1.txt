@@ -1,0 +1,5 @@
+Initial v1.0.0-alpha open-source release:
+- DeGoogled Android browser shell with C++20 Ladybird JNI bridge
+- Native Noble Shields tracker/ad blocking & HTTPS upgrade
+- Arc-inspired Spaces, Pinned Tabs & Floating Gesture Command Dock
+- Obsidian Dark & Zen Light themes with branded launcher icons

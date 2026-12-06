@@ -1,0 +1,41 @@
+Categories:
+  - Internet
+  - Security
+License: MPL-2.0
+AuthorName: Harsha Vardhan
+AuthorEmail: harvatechs@gmail.com
+WebSite: https://github.com/harvatechs/Nobel
+SourceCode: https://github.com/harvatechs/Nobel
+IssueTracker: https://github.com/harvatechs/Nobel/issues
+Changelog: https://github.com/harvatechs/Nobel/blob/main/CHANGELOG.md
+
+AutoName: Noble Browser
+Summary: A fresh engine for a quieter web. DeGoogled browser with Ladybird JNI.
+Description: |-
+  Noble Browser is a DeGoogled, privacy-first Android web browser replacing the
+  Chromium engine with the independent Ladybird engine (LibWeb / LibWebView
+  C++20 JNI architecture).
+
+  Features:
+  * DeGoogled by design: zero Google Play Services, zero analytics, zero telemetry
+  * Native C++20 Noble Shields tracker/ad blocking and automatic HTTPS upgrades
+  * Arc-inspired Spaces (Personal, Work, Focus) and Pinned Tabs
+  * Floating Gesture Command Dock with spring-physics tab & drawer gestures
+  * Obsidian Dark and Zen Light themes
+
+RepoType: git
+Repo: https://github.com/harvatechs/Nobel.git
+
+Builds:
+  - versionName: 1.0.0-alpha
+    versionCode: 1
+    commit: v1.0.0-alpha
+    subdir: app
+    gradle:
+      - yes
+    ndk: 27.0.12077973
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.0.0-alpha
+CurrentVersionCode: 1

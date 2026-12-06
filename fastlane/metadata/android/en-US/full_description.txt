@@ -1,0 +1,10 @@
+Noble Browser is a DeGoogled, privacy-first Android web browser replacing the Chromium engine with the independent Ladybird engine (LibWeb / LibWebView C++20 JNI architecture).
+
+Features:
+- DeGoogled by design: zero Google Play Services, zero analytics, zero telemetry.
+- Native C++20 Noble Shields: blocks known tracker, analytics, and ad-network domains, upgrades HTTP to HTTPS automatically, and offers per-tab script & fingerprinting controls.
+- Arc-inspired Spaces & Pinned Tabs: organize tabs across Personal, Work, and Focus spaces.
+- Floating Gesture Command Dock: swipe up for Spaces & Tabs, swipe left/right on the omnibox to switch tabs, edge-swipe for Back/Forward, and long-press Shields or '+' for quick actions.
+- Obsidian Dark & Zen Light themes with adaptive system bars.
+
+Note: As Ladybird is currently in alpha, you may encounter occasional rendering or compatibility issues. Feedback, bug reports, and contributions are warmly welcomed under MPL-2.0.
