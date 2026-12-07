@@ -50,6 +50,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -57,6 +58,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.noble.browser.R
 import com.noble.browser.model.BrowserTab
 import com.noble.browser.ui.icons.LucideIcons
 import com.noble.browser.ui.theme.LocalIsDarkTheme
@@ -251,7 +253,7 @@ fun NobleToolbarBar(
                             tab.isSecure -> LucideIcons.Lock
                             else -> LucideIcons.Globe
                         },
-                        contentDescription = "Status",
+                        contentDescription = stringResource(R.string.status),
                         tint = when {
                             tab.isSecure -> shieldTint
                             tab.isPrivate -> NobleColors.PrivateIndigo
@@ -264,7 +266,7 @@ fun NobleToolbarBar(
                     Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                         if (textInput.isEmpty()) {
                             Text(
-                                text = if (tab.isPrivate) "Private search or URL..." else "Search or enter URL...",
+                                text = stringResource(if (tab.isPrivate) R.string.toolbar_search_private else R.string.toolbar_search_public),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontSize = 14.sp,
                                 maxLines = 1,
@@ -303,7 +305,7 @@ fun NobleToolbarBar(
                         ) {
                             Icon(
                                 imageVector = LucideIcons.X,
-                                contentDescription = "Clear",
+                                contentDescription = stringResource(R.string.clear),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(15.dp),
                             )
@@ -315,7 +317,7 @@ fun NobleToolbarBar(
                         ) {
                             Icon(
                                 imageVector = if (tab.isLoading) LucideIcons.X else LucideIcons.RotateCw,
-                                contentDescription = if (tab.isLoading) "Stop" else "Reload",
+                                contentDescription = stringResource(if (tab.isLoading) R.string.stop else R.string.reload),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(15.dp),
                             )
@@ -353,7 +355,7 @@ fun NobleToolbarBar(
                     ) {
                         Icon(
                             imageVector = LucideIcons.Shield,
-                            contentDescription = "Noble Shields",
+                            contentDescription = stringResource(R.string.noble_shields),
                             tint = if (tab.shields.enabled) accentInk else MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(14.dp),
                         )
@@ -380,7 +382,7 @@ fun NobleToolbarBar(
                     IconButton(onClick = onBack, enabled = tab.canGoBack) {
                         Icon(
                             imageVector = LucideIcons.ArrowLeft,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.back),
                             tint = if (tab.canGoBack) MaterialTheme.colorScheme.onSurface
                             else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
                             modifier = Modifier.size(19.dp),
@@ -390,7 +392,7 @@ fun NobleToolbarBar(
                     IconButton(onClick = onForward, enabled = tab.canGoForward) {
                         Icon(
                             imageVector = LucideIcons.ArrowRight,
-                            contentDescription = "Forward",
+                            contentDescription = stringResource(R.string.forward),
                             tint = if (tab.canGoForward) MaterialTheme.colorScheme.onSurface
                             else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
                             modifier = Modifier.size(19.dp),
@@ -414,7 +416,7 @@ fun NobleToolbarBar(
                     ) {
                         Icon(
                             imageVector = LucideIcons.Plus,
-                            contentDescription = "New Tab",
+                            contentDescription = stringResource(R.string.new_tab),
                             tint = NobleColors.PureWhite,
                             modifier = Modifier.size(18.dp),
                         )
@@ -445,7 +447,7 @@ fun NobleToolbarBar(
                     IconButton(onClick = onOpenMenu) {
                         Icon(
                             imageVector = LucideIcons.MoreHorizontal,
-                            contentDescription = "Menu",
+                            contentDescription = stringResource(R.string.menu),
                             tint = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.size(20.dp),
                         )

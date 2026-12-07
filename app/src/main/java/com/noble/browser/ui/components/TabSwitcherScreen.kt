@@ -20,7 +20,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -35,10 +34,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.noble.browser.R
 import com.noble.browser.model.BrowserSpace
 import com.noble.browser.model.BrowserTab
 import com.noble.browser.ui.icons.LucideIcons
@@ -79,12 +81,12 @@ fun NobleTabSwitcherScreen(
             ) {
                 Column {
                     Text(
-                        text = "${activeSpace.displayName} Space",
+                        text = stringResource(R.string.tab_switcher_title, activeSpace.displayName),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground,
                     )
                     Text(
-                        text = "${spaceTabs.size} ${if (spaceTabs.size == 1) "tab" else "tabs"} open",
+                        text = pluralStringResource(R.plurals.tab_switcher_open, spaceTabs.size),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -93,7 +95,7 @@ fun NobleTabSwitcherScreen(
                     IconButton(onClick = onCloseAll) {
                         Icon(
                             imageVector = LucideIcons.Trash2,
-                            contentDescription = "Close all tabs",
+                            contentDescription = stringResource(R.string.tab_switcher_close_tabs),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(19.dp),
                         )
@@ -101,7 +103,7 @@ fun NobleTabSwitcherScreen(
                     IconButton(onClick = onDismiss) {
                         Icon(
                             imageVector = LucideIcons.X,
-                            contentDescription = "Close drawer",
+                            contentDescription = stringResource(R.string.tab_switcher_close_drawer),
                             tint = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.size(20.dp),
                         )
@@ -157,7 +159,7 @@ fun NobleTabSwitcherScreen(
             // Pinned Strip (Arc-style)
             if (pinnedTabs.isNotEmpty()) {
                 Text(
-                    text = "PINNED",
+                    text = stringResource(R.string.pinned).uppercase(),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
@@ -193,7 +195,7 @@ fun NobleTabSwitcherScreen(
                             )
                             Spacer(Modifier.width(6.dp))
                             Text(
-                                text = tab.title.ifBlank { "New Tab" },
+                                text = tab.title.ifBlank { stringResource(R.string.new_tab) },
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -253,7 +255,7 @@ fun NobleTabSwitcherScreen(
                                 )
                                 Spacer(Modifier.width(6.dp))
                                 Text(
-                                    text = tab.title.ifBlank { "New Tab" },
+                                    text = tab.title.ifBlank { stringResource(R.string.new_tab) },
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onSurface,
@@ -268,7 +270,7 @@ fun NobleTabSwitcherScreen(
                                 ) {
                                     Icon(
                                         imageVector = LucideIcons.Pin,
-                                        contentDescription = "Pin tab",
+                                        contentDescription = stringResource(R.string.pin_tab),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(14.dp),
                                     )
@@ -279,7 +281,7 @@ fun NobleTabSwitcherScreen(
                                 ) {
                                     Icon(
                                         imageVector = LucideIcons.X,
-                                        contentDescription = "Close tab",
+                                        contentDescription = stringResource(R.string.close_tab),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(15.dp),
                                     )
@@ -299,7 +301,7 @@ fun NobleTabSwitcherScreen(
                             contentAlignment = Alignment.CenterStart,
                         ) {
                             Text(
-                                text = tab.url.ifBlank { "Noble New Tab" },
+                                text = tab.url.ifBlank { stringResource(R.string.noble_new_tab) },
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 3,
@@ -309,7 +311,7 @@ fun NobleTabSwitcherScreen(
 
                         if (tab.blockedCount > 0) {
                             Text(
-                                text = "${tab.blockedCount} blocked",
+                                text = stringResource(R.string.tab_switcher_blocked, tab.blockedCount),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = NobleColors.shieldTint(),
@@ -335,7 +337,7 @@ fun NobleTabSwitcherScreen(
                 ) {
                     Icon(LucideIcons.EyeOff, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Private")
+                    Text(stringResource(R.string.priv))
                 }
                 Button(
                     onClick = { onNewTab(false) },

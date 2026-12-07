@@ -39,8 +39,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.noble.browser.R
 import com.noble.browser.engine.NobleWebViewSurface
 import com.noble.browser.ui.components.NobleBookmarksSheet
 import com.noble.browser.ui.components.NobleFindInPageBar
@@ -259,7 +261,7 @@ fun NobleBrowserApp(viewModel: NobleBrowserViewModel) {
                                         ) {
                                             Icon(
                                                 imageVector = LucideIcons.ArrowRight,
-                                                contentDescription = "Forward",
+                                                contentDescription = stringResource(R.string.forward),
                                                 tint = NobleColors.PureWhite,
                                                 modifier = Modifier.size(18.dp),
                                             )
