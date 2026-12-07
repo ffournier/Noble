@@ -26,10 +26,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.noble.browser.R
 import com.noble.browser.model.BrowserTab
 import com.noble.browser.model.ShieldsConfig
 import com.noble.browser.ui.icons.LucideIcons
@@ -76,7 +78,7 @@ fun NobleShieldsSheet(
                     ) {
                         Icon(
                             imageVector = LucideIcons.Shield,
-                            contentDescription = "Noble Shields",
+                            contentDescription = stringResource(R.string.noble_shields),
                             tint = NobleColors.PureWhite,
                             modifier = Modifier.size(21.dp),
                         )
@@ -84,13 +86,13 @@ fun NobleShieldsSheet(
                     Spacer(Modifier.width(12.dp))
                     Column {
                         Text(
-                            text = if (shields.enabled) "Shields Active" else "Shields Paused",
+                            text = stringResource(if (shields.enabled) R.string.shields_active else R.string.shields_pause),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = tab.url.ifBlank { "New Tab" },
+                            text = tab.url.ifBlank { stringResource(R.string.shields_new_tab) },
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -131,7 +133,7 @@ fun NobleShieldsSheet(
                 Spacer(Modifier.width(14.dp))
                 Column {
                     Text(
-                        text = "Trackers & ads blocked",
+                        text = stringResource(R.string.shields_trackers),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -153,29 +155,29 @@ fun NobleShieldsSheet(
             Spacer(Modifier.height(8.dp))
 
             ShieldToggleRow(
-                title = "Block Trackers & Ads",
-                subtitle = "Native C++ filter engine strips ad & telemetry requests",
+                title = stringResource(R.string.shields_block_trackers_title),
+                subtitle = stringResource(R.string.shields_block_trackers_subtitle),
                 checked = shields.blockTrackersAndAds,
                 enabled = shields.enabled,
                 onCheckedChange = { v -> onUpdateShields { it.copy(blockTrackersAndAds = v) } },
             )
             ShieldToggleRow(
-                title = "Upgrade Connections to HTTPS",
-                subtitle = "Automatically upgrades insecure HTTP navigations",
+                title = stringResource(R.string.shields_upgrade_connection_title),
+                subtitle = stringResource(R.string.shields_upgrade_connection_subtitle),
                 checked = shields.upgradeToHttps,
                 enabled = shields.enabled,
                 onCheckedChange = { v -> onUpdateShields { it.copy(upgradeToHttps = v) } },
             )
             ShieldToggleRow(
-                title = "Block Fingerprinting",
-                subtitle = "Reduces cross-site device & canvas tracking surface",
+                title = stringResource(R.string.shields_block_fingerprint_title),
+                subtitle = stringResource(R.string.shields_block_fingerprint_subtitle),
                 checked = shields.blockFingerprinting,
                 enabled = shields.enabled,
                 onCheckedChange = { v -> onUpdateShields { it.copy(blockFingerprinting = v) } },
             )
             ShieldToggleRow(
-                title = "Block Scripts",
-                subtitle = "Disables JavaScript execution on this tab",
+                title = stringResource(R.string.shields_block_scripts_title),
+                subtitle = stringResource(R.string.shields_block_scripts_subtitle),
                 checked = shields.blockScripts,
                 enabled = shields.enabled,
                 onCheckedChange = { v -> onUpdateShields { it.copy(blockScripts = v) } },

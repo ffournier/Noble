@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -155,7 +156,7 @@ fun NobleNewTabPage(
                 ) {
                     Icon(
                         imageVector = LucideIcons.Shield,
-                        contentDescription = "Shields",
+                        contentDescription = stringResource(R.string.shield),
                         tint = accentInk,
                         modifier = Modifier.size(18.dp),
                     )
@@ -210,7 +211,7 @@ fun NobleNewTabPage(
                 ) {
                     Icon(
                         imageVector = LucideIcons.Settings,
-                        contentDescription = "Settings",
+                        contentDescription = stringResource(R.string.settings),
                         tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.size(18.dp),
                     )
@@ -248,14 +249,14 @@ fun NobleNewTabPage(
                     if (isPrivate) {
                         Icon(
                             imageVector = LucideIcons.EyeOff,
-                            contentDescription = "Private Space",
+                            contentDescription = stringResource(R.string.private_space),
                             tint = NobleColors.PureWhite,
                             modifier = Modifier.size(26.dp),
                         )
                     } else {
                         Image(
                             painter = painterResource(id = R.drawable.ic_noble_emblem),
-                            contentDescription = "Noble Emblem",
+                            contentDescription = stringResource(R.string.noble_emblem),
                             modifier = Modifier.size(44.dp),
                         )
                     }
@@ -264,7 +265,7 @@ fun NobleNewTabPage(
                 Spacer(Modifier.height(12.dp))
 
                 Text(
-                    text = if (isPrivate) "Private Space" else "Noble Browser",
+                    text = if (isPrivate) stringResource(R.string.private_space) else stringResource(R.string.noble_emblem),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onBackground,
@@ -274,9 +275,9 @@ fun NobleNewTabPage(
 
                 Text(
                     text = if (isPrivate) {
-                        "Zero trace. Cookies & history stay unrecorded."
+                        stringResource(R.string.private_space_description)
                     } else {
-                        "A fresh engine for a quieter web."
+                        stringResource(R.string.public_space_description)
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -298,7 +299,7 @@ fun NobleNewTabPage(
                 ) {
                     Icon(
                         imageVector = LucideIcons.Search,
-                        contentDescription = "Search",
+                        contentDescription = stringResource(R.string.search),
                         tint = accentHighlight,
                         modifier = Modifier.size(17.dp),
                     )
@@ -306,7 +307,7 @@ fun NobleNewTabPage(
                     Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                         if (heroQuery.isEmpty()) {
                             Text(
-                                text = if (isPrivate) "Search privately or enter URL..." else "Search or enter URL...",
+                                text = stringResource(if (isPrivate) R.string.private_search_description else R.string.public_search_description),
                                 fontSize = 14.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -342,7 +343,7 @@ fun NobleNewTabPage(
                     if (heroQuery.isNotEmpty()) {
                         Icon(
                             imageVector = LucideIcons.ArrowRight,
-                            contentDescription = "Go",
+                            contentDescription = stringResource(R.string.go),
                             tint = accentHighlight,
                             modifier = Modifier
                                 .size(18.dp)
@@ -410,7 +411,7 @@ fun NobleNewTabPage(
                             color = MaterialTheme.colorScheme.onBackground,
                         )
                         Text(
-                            text = "Blocked",
+                            text = stringResource(R.string.blocked),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Medium,
                             color = accentInk,
@@ -426,13 +427,13 @@ fun NobleNewTabPage(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     TelemetryMetricRow(
-                        label = "Data Saved",
+                        label = stringResource(R.string.telemetry_data_saved),
                         value = if (estimatedKbSaved >= 1024) "${estimatedKbSaved / 1024} MB" else "${estimatedKbSaved} KB",
                         accent = accentInk,
                     )
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                     TelemetryMetricRow(
-                        label = "Time Saved",
+                        label = stringResource(R.string.telemetry_time_saved),
                         value = "${estimatedTimeSeconds}s faster",
                         accent = shieldTint,
                     )
@@ -451,7 +452,7 @@ fun NobleNewTabPage(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(
-                        text = "PINNED",
+                        text = stringResource(R.string.pinned).uppercase(),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

@@ -37,10 +37,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.noble.browser.R
 import com.noble.browser.engine.NobleNativeBridge
 import com.noble.browser.model.BookmarkItem
 import com.noble.browser.model.BrowserSettings
@@ -79,11 +81,11 @@ fun NobleMenuSheet(
                 .padding(horizontal = 16.dp)
                 .padding(bottom = 24.dp),
         ) {
-            MenuRow(LucideIcons.Plus, "New Tab", onNewTab)
-            MenuRow(LucideIcons.EyeOff, "New Private Tab", onNewPrivateTab)
+            MenuRow(LucideIcons.Plus, stringResource(R.string.new_tab), onNewTab)
+            MenuRow(LucideIcons.EyeOff, stringResource(R.string.browser_new_private_tab), onNewPrivateTab)
             MenuRow(
                 icon = LucideIcons.Pin,
-                label = if (activeTab.isPinned) "Unpin Tab" else "Pin Tab to Space",
+                label = stringResource(if (activeTab.isPinned) R.string.browser_unpin_tab else R.string.browser_pin_tab),
                 onClick = {
                     onTogglePin()
                     onDismiss()
@@ -94,29 +96,30 @@ fun NobleMenuSheet(
             if (!activeTab.isNewTab) {
                 MenuRow(
                     icon = LucideIcons.Bookmark,
-                    label = if (isBookmarked) "Remove Bookmark" else "Bookmark This Page",
+                    label = stringResource(if (isBookmarked) R.string.browser_remove_bookmarks else R.string.browser_add_bookmarks),
                     onClick = {
                         onToggleBookmark()
                         onDismiss()
                     },
                 )
+                val shareVia = stringResource(R.string.share_via)
                 MenuRow(
                     icon = LucideIcons.Share2,
-                    label = "Share Link",
+                    label = stringResource(R.string.share_link),
                     onClick = {
                         val sendIntent = Intent(Intent.ACTION_SEND).apply {
                             putExtra(Intent.EXTRA_TEXT, activeTab.url)
                             type = "text/plain"
                         }
-                        context.startActivity(Intent.createChooser(sendIntent, "Share via"))
+                        context.startActivity(Intent.createChooser(sendIntent, shareVia))
                         onDismiss()
                     },
                 )
-                MenuRow(LucideIcons.Search, "Find in Page", onFindInPage)
+                MenuRow(LucideIcons.Search, stringResource(R.string.browser_find_page), onFindInPage)
             }
 
-            MenuRow(LucideIcons.Bookmark, "Bookmarks", onOpenBookmarks)
-            MenuRow(LucideIcons.History, "History", onOpenHistory)
+            MenuRow(LucideIcons.Bookmark, stringResource(R.string.bookmarks), onOpenBookmarks)
+            MenuRow(LucideIcons.History, stringResource(R.string.history), onOpenHistory)
 
             Row(
                 modifier = Modifier
@@ -135,7 +138,7 @@ fun NobleMenuSheet(
                         modifier = Modifier.size(19.dp),
                     )
                     Spacer(Modifier.width(14.dp))
-                    Text("Desktop Site", fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurface)
+                    Text(stringResource(R.string.browser_desktop_site), fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurface)
                 }
                 Switch(
                     checked = desktopMode,
@@ -148,7 +151,7 @@ fun NobleMenuSheet(
             }
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.outline)
-            MenuRow(LucideIcons.Settings, "Settings", onOpenSettings)
+            MenuRow(LucideIcons.Settings, stringResource(R.string.settings), onOpenSettings)
         }
     }
 }
@@ -187,9 +190,9 @@ fun NobleBookmarksSheet(
                 .padding(horizontal = 16.dp)
                 .padding(bottom = 24.dp),
         ) {
-            Text("Bookmarks", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(bottom = 12.dp))
+            Text(stringResource(R.string.bookmarks), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(bottom = 12.dp))
             if (bookmarks.isEmpty()) {
-                Text("No bookmarks saved yet.", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 20.dp))
+                Text(stringResource(R.string.browser_no_bookmarks), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 20.dp))
             } else {
                 LazyColumn(modifier = Modifier.height(340.dp)) {
                     items(bookmarks, key = { it.id }) { item ->
@@ -209,7 +212,7 @@ fun NobleBookmarksSheet(
                                 Text(item.url, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                             IconButton(onClick = { onRemove(item.id) }) {
-                                Icon(LucideIcons.Trash2, contentDescription = "Remove", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                                Icon(LucideIcons.Trash2, contentDescription = stringResource(R.string.remove), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                             }
                         }
                     }
