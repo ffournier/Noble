@@ -123,6 +123,14 @@ noble/
 
 ---
 
+## Download & Install
+
+- **GitHub Releases (Direct APK):** Download the latest APK from [Releases](https://github.com/harvatechs/Noble/releases/latest).
+- **Obtainium (Auto-Updates from GitHub):** Add `https://github.com/harvatechs/Noble` in [Obtainium](https://github.com/ImranR98/Obtainium) or import [docs/obtainium/noble-browser.json](docs/obtainium/noble-browser.json).
+- **F-Droid & Neo Store:** Inclusion submitted via [`fdroid/fdroiddata!60918`](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/60918). Once merged, Noble Browser will appear automatically in **F-Droid**, **Neo Store**, and **Droid-ify**.
+
+---
+
 ## Quick Start (Build from Source)
 
 ### Prerequisites
