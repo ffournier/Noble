@@ -125,8 +125,17 @@ noble/
 
 ## Download & Install
 
-- **GitHub Releases (Direct APK):** Download the latest APK from [Releases](https://github.com/harvatechs/Noble/releases/latest).
-- **Obtainium (Auto-Updates from GitHub):** Add `https://github.com/harvatechs/Noble` in [Obtainium](https://github.com/ImranR98/Obtainium) or import [docs/obtainium/noble-browser.json](docs/obtainium/noble-browser.json).
+<p align="left">
+  <a href="https://github.com/harvatechs/Noble/releases/download/v1.0.0-alpha/Noble-Browser-v1.0.0-alpha.apk">
+    <img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" alt="Get it on GitHub" height="60" />
+  </a>
+  <a href="https://apps.obtainium.im/redirect.html?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522com.noble.browser%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252Fharvatechs%252FNoble%2522%252C%2522author%2522%253A%2522harvatechs%2522%252C%2522name%2522%253A%2522Noble%2520Browser%2522%252C%2522preferredApkIndex%2522%253A0%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522includePrereleases%255C%2522%253Atrue%252C%255C%2522fallbackToOlderReleases%255C%2522%253Atrue%252C%255C%2522filterReleaseNotesByRegEx%255C%2522%253A%255C%2522%255C%2522%252C%255C%2522verifyLatestTag%255C%2522%253Afalse%252C%255C%2522dontSortReleasesList%255C%2522%253Afalse%252C%255C%2522useLatestAssetDateAsReleaseDate%255C%2522%253Afalse%252C%255C%2522trackOnly%255C%2522%253Afalse%252C%255C%2522versionExtractionRegEx%255C%2522%253A%255C%2522%255C%2522%252C%255C%2522matchGroupToUse%255C%2522%253A%255C%2522%255C%2522%252C%255C%2522versionDetection%255C%2522%253Atrue%252C%255C%2522releaseDateAsVersion%255C%2522%253Afalse%252C%255C%2522useVersionCodeAsOSVersion%255C%2522%253Afalse%252C%255C%2522apkFilterRegEx%255C%2522%253A%255C%2522Noble-Browser-.%252A%255C%255C%255C%255C.apk%255C%2522%252C%255C%2522invertAPKFilter%255C%2522%253Afalse%252C%255C%2522autoApkFilterByArch%255C%2522%253Atrue%252C%255C%2522appName%255C%2522%253A%255C%2522%255C%2522%252C%255C%2522shizukuPretendToBeGooglePlay%255C%2522%253Afalse%252C%255C%2522allowInsecure%255C%2522%253Afalse%252C%255C%2522exemptFromBackgroundUpdates%255C%2522%253Afalse%252C%255C%2522skipUpdateNotifications%255C%2522%253Afalse%252C%255C%2522about%255C%2522%253A%255C%2522A%2520fresh%2520engine%2520for%2520a%2520quieter%2520web.%2520DeGoogled%2520Android%2520browser%2520with%2520Ladybird%2520JNI.%255C%2522%257D%2522%257D">
+    <img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="60" />
+  </a>
+</p>
+
+- **Direct APK Download:** [Noble-Browser-v1.0.0-alpha.apk](https://github.com/harvatechs/Noble/releases/download/v1.0.0-alpha/Noble-Browser-v1.0.0-alpha.apk) (or browse [All Releases](https://github.com/harvatechs/Noble/releases)).
+- **Obtainium (One-Tap Import):** Tap the **Get it on Obtainium** badge above or import [docs/obtainium/noble-browser.json](docs/obtainium/noble-browser.json) for automatic GitHub release updates.
 - **F-Droid & Neo Store:** Inclusion submitted via [`fdroid/fdroiddata!60918`](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/60918). Once merged, Noble Browser will appear automatically in **F-Droid**, **Neo Store**, and **Droid-ify**.
 
 ---
